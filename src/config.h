@@ -15,7 +15,7 @@
 
 #define PRECOMPUTE48_BUFSIZ ((int64_t)1 << 30)
 
-enum { MC_DEFAULT = MC_1_21_3 };
+enum { MC_DEFAULT = MC_26_4 };
 
 struct ExtGenConfig
 {
@@ -120,6 +120,7 @@ enum {
     D_ANCIENTCITY,
     D_TRAILRUINS,
     D_CHAMBERS,
+    D_CAMP,
     D_PORTAL,
     D_PORTALN,
     D_FORTESS,
