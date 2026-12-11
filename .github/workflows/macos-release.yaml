@@ -6,6 +6,8 @@ on:
       - 'trunk'
     tags:
       - 'v*'
+  pull_request:
+  workflow_dispatch:
 
 env:
   PROG:         cubiomes-viewer
