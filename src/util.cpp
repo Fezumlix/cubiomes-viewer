@@ -327,3 +327,120 @@ QIcon getBiomeIcon(int id, bool warn)
     QColor col(g_biomeColors[id][0], g_biomeColors[id][1], g_biomeColors[id][2]);
     return getColorIcon(col, warn ? QPen(Qt::red, 2) : QPen(Qt::black, 1));
 }
+
+/* Default biome colors of the viewer. Starts from the cubiomes defaults and
+ * replaces them with the viewer's own palette, so every biome id gets a color
+ * from this table (biomes cubiomes adds later keep their cubiomes default
+ * until they are added here).
+ */
+void initViewerBiomeColors(unsigned char colors[256][3])
+{
+    initBiomeColors(colors);
+    static const struct { int id; uint32_t rgb; } palette[] = {
+        // user palette
+        { ocean,                            0x4b6597 },
+        { plains,                           0x516c29 },
+        { desert,                           0xd6cb9a },
+        { windswept_hills,                  0x6b7a69 },
+        { forest,                           0x3a5726 },
+        { taiga,                            0x2a3b2a },
+        { swamp,                            0x354835 },
+        { river,                            0x406094 },
+        { frozen_ocean,                     0x7b94d7 },
+        { frozen_river,                     0x8ca8dd },
+        { snowy_plains,                     0xc3cdcc },
+        { snowy_mountains,                  0xaeb8b9 },
+        { mushroom_fields,                  0x99645f },
+        { mushroom_field_shore,             0x8b606e },
+        { beach,                            0xb5b4a2 },
+        { desert_hills,                     0xc2b785 },
+        { wooded_hills,                     0x324d1b },
+        { taiga_hills,                      0x243420 },
+        { mountain_edge,                    0x66685c },
+        { jungle,                           0x1f5101 },
+        { jungle_hills,                     0x1c4901 },
+        { sparse_jungle,                    0x2d670f },
+        { deep_ocean,                       0x375996 },
+        { stony_shore,                      0x73788c },
+        { snowy_beach,                      0xd7dfe5 },
+        { birch_forest,                     0x414932 },
+        { birch_forest_hills,               0x354029 },
+        { dark_forest,                      0x3b4719 },
+        { snowy_taiga,                      0x5d6f65 },
+        { snowy_taiga_hills,                0x536258 },
+        { old_growth_pine_taiga,            0x3d3723 },
+        { giant_tree_taiga_hills,           0x33311b },
+        { windswept_forest,                 0x4a5948 },
+        { savanna,                          0x6a6020 },
+        { savanna_plateau,                  0x756d2c },
+        { badlands,                         0xba6322 },
+        { wooded_badlands,                  0x8c5332 },
+        { badlands_plateau,                 0x9f5d3e },
+        { warm_ocean,                       0x64939d },
+        { lukewarm_ocean,                   0x5b869f },
+        { cold_ocean,                       0x4a568f },
+        { deep_warm_ocean,                  0x358d98 },
+        { deep_lukewarm_ocean,              0x427d9f },
+        { deep_cold_ocean,                  0x37498e },
+        { deep_frozen_ocean,                0x6578be },
+        { seasonal_forest,                  0x2b5610 },
+        { rainforest,                       0x144f0d },
+        { shrubland,                        0x545927 },
+        { sunflower_plains,                 0x5d7328 },
+        { desert_lakes,                     0xe7deaf },
+        { windswept_gravelly_hills,         0x828b80 },
+        { flower_forest,                    0x46552c },
+        { taiga_mountains,                  0x202d19 },
+        { swamp_hills,                      0x2c3f29 },
+        { ice_spikes,                       0xa3c1f9 },
+        { modified_jungle,                  0x1d5c0b },
+        { modified_jungle_edge,             0x406e27 },
+        { old_growth_birch_forest,          0x464e39 },
+        { tall_birch_hills,                 0x3f4330 },
+        { dark_forest_hills,                0x303e0d },
+        { snowy_taiga_mountains,            0x536258 },
+        { old_growth_spruce_taiga,          0x463723 },
+        { giant_spruce_taiga_hills,         0x3c301a },
+        { modified_gravelly_mountains,      0x919a8e },
+        { windswept_savanna,                0x71603d },
+        { shattered_savanna_plateau,        0x7c6d49 },
+        { eroded_badlands,                  0xa6633a },
+        { modified_wooded_badlands_plateau, 0x97603e },
+        { modified_badlands_plateau,        0xa86c4d },
+        { bamboo_jungle,                    0x3f5e03 },
+        { bamboo_jungle_hills,              0x375402 },
+        { dripstone_caves,                  0x7a656b },
+        { lush_caves,                       0x62785f },
+        { meadow,                           0x4b7043 },
+        { grove,                            0x8b9084 },
+        { snowy_slopes,                     0xf4f9f9 },
+        { jagged_peaks,                     0xbdc1c5 },
+        { frozen_peaks,                     0xb4c7e6 },
+        { stony_peaks,                      0x939292 },
+        { deep_dark,                        0x0c2028 },
+        { mangrove_swamp,                   0x3d4214 },
+        { cherry_grove,                     0x96806f },
+        { pale_garden,                      0x565652 },
+        // not in the user palette: new colours in the same style
+        { nether_wastes,                    0x73332b },
+        { crimson_forest,                   0x801c34 },
+        { warped_forest,                    0x2a5d5a },
+        { soul_sand_valley,                 0x5e4c3f },
+        { basalt_deltas,                    0x47464b },
+        { the_end,                          0x9e9b73 },
+        { end_highlands,                    0xb4b086 },
+        { end_midlands,                     0xaaa67c },
+        { end_barrens,                      0x8a8764 },
+        { small_end_islands,                0x7a7859 },
+        { the_void,                         0x0a0a0c },
+        { dappled_forest,                   0x5a7a3a },
+        { ice_caves,                        0x8096ab },
+        { sulfur_caves,                     0x8c8448 },
+    };
+    for (const auto& e : palette)
+    {
+        colors[e.id][0] = (e.rgb >> 16) & 0xff;
+        colors[e.id][1] = (e.rgb >>  8) & 0xff;
+        colors[e.id][2] = (e.rgb >>  0) & 0xff;
+    }
+}

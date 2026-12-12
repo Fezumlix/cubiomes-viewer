@@ -65,6 +65,8 @@ static const StartPiece g_start_pieces[] =
 QString getStartPieceName(int stype, const StructureVariant *sv);
 
 QString getBiomeDisplay(int mc, int id);
+/// Fills colors with the viewer's default biome palette.
+void initViewerBiomeColors(unsigned char colors[256][3]);
 
 int txtWidth(const QFontMetrics& fm, const QString& s);
 int txtWidth(const QFontMetrics& fm);

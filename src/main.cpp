@@ -1,6 +1,7 @@
 #include "aboutdialog.h"
 #include "headless.h"
 #include "mainwindow.h"
+#include "util.h"
 
 #include "cubiomes/util.h"
 
@@ -27,7 +28,7 @@ int getStructureConfig_override(int stype, int mc, StructureConfig *sconf)
 
 int main(int argc, char *argv[])
 {
-    initBiomeColors(g_biomeColors);
+    initViewerBiomeColors(g_biomeColors);
     initBiomeTypeColors(g_tempsColors);
 
     QCoreApplication::setApplicationName(APP_STRING);

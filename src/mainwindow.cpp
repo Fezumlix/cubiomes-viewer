@@ -1279,13 +1279,13 @@ void MainWindow::onBiomeColorChange()
         if (siz >= 0)
         {
             buf[siz] = 0;
-            initBiomeColors(g_biomeColors);
+            initViewerBiomeColors(g_biomeColors);
             parseBiomeColors(g_biomeColors, buf);
         }
     }
     else
     {
-        initBiomeColors(g_biomeColors);
+        initViewerBiomeColors(g_biomeColors);
     }
     getMapView()->refreshBiomeColors();
     ISaveTab *tab = dynamic_cast<ISaveTab*>(ui->tabContainer->currentWidget());
