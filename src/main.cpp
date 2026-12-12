@@ -1,5 +1,6 @@
 #include "aboutdialog.h"
 #include "headless.h"
+#include "profiler.h"
 #include "mainwindow.h"
 #include "util.h"
 
@@ -38,6 +39,9 @@ int main(int argc, char *argv[])
     bool clear = false;
     bool reset = false;
     bool usage = false;
+    bool profile = false;
+    uint64_t profseeds = 0;
+    double proftime = 30;
     QString sessionpath;
     QString resultspath;
 
@@ -59,6 +63,12 @@ int main(int argc, char *argv[])
             resultspath = argv[i] + 6;
         else if (strncmp(argv[i], "--out", 5) == 0 && i+1 < argc)
             resultspath = argv[++i];
+        else if (strcmp(argv[i], "--profile") == 0)
+            profile = true;
+        else if (strncmp(argv[i], "--profile-seeds=", 16) == 0)
+            profile = true, profseeds = strtoull(argv[i] + 16, NULL, 10);
+        else if (strncmp(argv[i], "--profile-time=", 15) == 0)
+            profile = true, proftime = atof(argv[i] + 15);
         else if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0)
             usage = true;
     }
@@ -75,6 +85,10 @@ int main(int argc, char *argv[])
                 "      --reset-all            Clear settings and remove all session data.\n"
                 "      --session=file         Open this session file.\n"
                 "      --out=file             Write matching seeds to this file while searching.\n"
+                "      --profile              Measure where the search time of the session goes\n"
+                "                             (per condition) and suggest a faster condition order.\n"
+                "      --profile-seeds=N      Profile N seeds instead of a time limit.\n"
+                "      --profile-time=S       Profile for S seconds (default: 30).\n"
                 "\n";
         printf("%s", msg);
         exit(0);
@@ -105,6 +119,12 @@ int main(int argc, char *argv[])
         if (!dir.exists())
             dir.mkpath(".");
         sessionpath = path + "/session.save";
+    }
+
+    if (profile)
+    {
+        QCoreApplication app(argc, argv);
+        return runProfiler(sessionpath, profseeds, proftime);
     }
 
     if (nogui)

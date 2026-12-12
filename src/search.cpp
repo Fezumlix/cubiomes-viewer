@@ -9,6 +9,7 @@
 #include "cubiomes/quadbase.h"
 
 #include <QApplication>
+#include <chrono>
 #include <QByteArray>
 #include <QDebug>
 #include <QDir>
@@ -250,6 +251,7 @@ QString ConditionTree::set(const std::vector<Condition>& cv, int mc)
 
 SearchThreadEnv::SearchThreadEnv()
 : condtree()
+, prof()
 , mc()
 , large()
 , seed()
@@ -1074,8 +1076,8 @@ static int f_noise_sampler(Generator *g, int scale, int x, int y, int z, void *d
  * and '*imax' is overwritten with the number of found instances.
  * ('*imax' should be at most MAX_INSTANCES)
  */
-int
-testCondAt(
+static int
+testCondAtImpl(
     Pos                         at,             // relative origin
     SearchThreadEnv           * env,            // thread-local environment
     Pos                       * cent,           // output center position(s)
@@ -2250,9 +2252,27 @@ void findQuadStructs(int styp, Generator *g, QVector<QuadInfo> *out)
     delete[] qlist;
 }
 
-
-
-
-
-
-
+int
+testCondAt(
+    Pos                         at,             // relative origin
+    SearchThreadEnv           * env,            // thread-local environment
+    Pos                       * cent,           // output center position(s)
+    int                       * imax,           // max instances (NULL for avg)
+    const Condition           * cond            // condition to check
+    )
+{
+    if (!env->prof)
+        return testCondAtImpl(at, env, cent, imax, cond);
+    auto t0 = std::chrono::steady_clock::now();
+    int st = testCondAtImpl(at, env, cent, imax, cond);
+    auto t1 = std::chrono::steady_clock::now();
+    std::vector<CondProfile>& v = env->prof[env->searchpass];
+    if (cond->save >= 0 && (size_t) cond->save < v.size())
+    {
+        CondProfile& p = v[cond->save];
+        p.calls++;
+        p.passed += st != COND_FAILED;
+        p.ns += std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
+    }
+    return st;
+}

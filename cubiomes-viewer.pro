@@ -118,6 +118,7 @@ SOURCES += \
         src/formsearchcontrol.cpp \
         src/gotodialog.cpp \
         src/headless.cpp \
+        src/profiler.cpp \
         src/maptoolsdialog.cpp \
         src/message.cpp \
         src/presetdialog.cpp \
@@ -183,6 +184,7 @@ HEADERS += \
         src/formsearchcontrol.h \
         src/gotodialog.h \
         src/headless.h \
+        src/profiler.h \
         src/maptoolsdialog.h \
         src/message.h \
         src/presetdialog.h \
