@@ -30,6 +30,8 @@ information on this issue.
 
 Build instructions can be found in the [buildguide](buildguide.md).
 
+To add support for a new Minecraft version, see [tools/mc-update](tools/mc-update/README.md).
+
 
 ## Basic feature overview
 
