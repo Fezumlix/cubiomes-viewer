@@ -36,8 +36,9 @@ jobs:
         working-directory: ${{env.SOURCE_DIR}}
         run:  |
               # Qt's qyieldcpu.h calls the __yield builtin without <arm_acle.h>, which the
-              # Xcode 26 clang rejects; downgrade that back to a warning
-              qmake CONFIG+=release CONFIG+=sdk_no_version_check ${{env.SOURCE_DIR}} -after "QMAKE_CXXFLAGS+=-Wno-error=implicit-function-declaration"
+              # Xcode 26 clang rejects; downgrade that back to a warning. The macOS 26 SDK
+              # also dropped the AGL framework, which Qt's mkspec still links.
+              qmake CONFIG+=release CONFIG+=sdk_no_version_check ${{env.SOURCE_DIR}} -after "QMAKE_CXXFLAGS+=-Wno-error=implicit-function-declaration" "QMAKE_LIBS_OPENGL=-framework OpenGL"
               CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" make
 
       - name: Deploy
