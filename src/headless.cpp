@@ -152,6 +152,7 @@ void Headless::run()
         return;
     }
 
+    qOut() << "\nGPU filter: " << (sthread.gpu ? sthread.gpuinfo : "not used (" + sthread.gpuinfo + ")") << "\n";
     qOut() << "\nSearching for seeds...\n\n";
     qOut().flush();
 

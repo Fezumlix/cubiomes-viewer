@@ -118,6 +118,7 @@ SOURCES += \
         src/formsearchcontrol.cpp \
         src/gotodialog.cpp \
         src/headless.cpp \
+        src/gpufilter.cpp \
         src/profiler.cpp \
         src/maptoolsdialog.cpp \
         src/message.cpp \
@@ -184,6 +185,8 @@ HEADERS += \
         src/formsearchcontrol.h \
         src/gotodialog.h \
         src/headless.h \
+        src/gpufilter.h \
+        src/clapi.h \
         src/profiler.h \
         src/maptoolsdialog.h \
         src/message.h \
@@ -229,7 +232,8 @@ RESOURCES += \
         rc/style.qrc \
         rc/examples.qrc \
         rc/lang.qrc \
-        rc/qh.qrc
+        rc/qh.qrc \
+        rc/gpu.qrc
 
 # ----- translations (pluralization) -----
 

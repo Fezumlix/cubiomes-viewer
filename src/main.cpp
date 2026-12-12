@@ -1,6 +1,7 @@
 #include "aboutdialog.h"
 #include "headless.h"
 #include "profiler.h"
+#include "searchthread.h"
 #include "mainwindow.h"
 #include "util.h"
 
@@ -63,6 +64,8 @@ int main(int argc, char *argv[])
             resultspath = argv[i] + 6;
         else if (strncmp(argv[i], "--out", 5) == 0 && i+1 < argc)
             resultspath = argv[++i];
+        else if (strcmp(argv[i], "--cpu-only") == 0)
+            g_forceCpu = true;
         else if (strcmp(argv[i], "--profile") == 0)
             profile = true;
         else if (strncmp(argv[i], "--profile-seeds=", 16) == 0)
@@ -85,6 +88,7 @@ int main(int argc, char *argv[])
                 "      --reset-all            Clear settings and remove all session data.\n"
                 "      --session=file         Open this session file.\n"
                 "      --out=file             Write matching seeds to this file while searching.\n"
+                "      --cpu-only             Do not use the GPU for searches.\n"
                 "      --profile              Measure where the search time of the session goes\n"
                 "                             (per condition) and suggest a faster condition order.\n"
                 "      --profile-seeds=N      Profile N seeds instead of a time limit.\n"

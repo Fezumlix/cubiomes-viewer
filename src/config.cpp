@@ -355,6 +355,7 @@ void Config::reset()
     restoreSession = true;
     restoreWindow = false;
     checkForUpdates = false;
+    useGpu = true;
     autosaveCycle = 10;
     uistyle = STYLE_SYSTEM;
     maxMatching = 65536;
@@ -385,6 +386,7 @@ void Config::load(QSettings& settings)
     restoreSession = settings.value("config/restoreSession", restoreSession).toBool();
     restoreWindow = settings.value("config/restoreWindow", restoreWindow).toBool();
     checkForUpdates = settings.value("config/checkForUpdates", checkForUpdates).toBool();
+    useGpu = settings.value("config/useGpu", useGpu).toBool();
     autosaveCycle = settings.value("config/autosaveCycle", autosaveCycle).toInt();
     uistyle = settings.value("config/uistyle", uistyle).toInt();
     maxMatching = settings.value("config/maxMatching", maxMatching).toInt();
@@ -408,6 +410,7 @@ void Config::save(QSettings& settings)
     settings.setValue("config/restoreSession", restoreSession);
     settings.setValue("config/restoreWindow", restoreWindow);
     settings.setValue("config/checkForUpdates", checkForUpdates);
+    settings.setValue("config/useGpu", useGpu);
     settings.setValue("config/autosaveCycle", autosaveCycle);
     settings.setValue("config/uistyle", uistyle);
     settings.setValue("config/maxMatching", maxMatching);

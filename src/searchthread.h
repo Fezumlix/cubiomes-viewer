@@ -3,6 +3,7 @@
 
 #include "search.h"
 #include "config.h"
+#include "gpufilter.h"
 
 #include <QThread>
 #include <QMutex>
@@ -12,6 +13,7 @@
 #include <QMessageBox>
 
 #include <deque>
+#include <memory>
 
 struct Session
 {
@@ -25,6 +27,9 @@ struct Session
     std::vector<Condition> cv;
     std::vector<uint64_t> slist;
 };
+
+/// set by --cpu-only: never use the GPU in this run
+extern bool g_forceCpu;
 
 struct SearchWorker;
 
@@ -93,6 +98,9 @@ public:
     uint64_t                    smin;
     uint64_t                    smax;
     bool                        isdone;
+
+    std::shared_ptr<GpuBiomeFilter> gpu;   // optional GPU pre-filter (incremental search)
+    QString                     gpuinfo;    // device or reason why the GPU is not used
 };
 
 
@@ -126,6 +134,7 @@ public:
 
 private:
     SearchThreadEnv     env;
+    std::vector<uint8_t> gpupass;
 };
 
 
