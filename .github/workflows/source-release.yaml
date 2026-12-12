@@ -6,6 +6,7 @@ on:
       - 'trunk'
     tags:
       - 'v*'
+  workflow_dispatch:
 
 defaults:
   run:

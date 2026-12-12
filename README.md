@@ -5,7 +5,7 @@ seed-finding utilities provided by [cubiomes](https://github.com/Cubitect/cubiom
 and a map viewer for the Minecraft biomes and structure generation.
 
 The tool is designed for high performance and supports Minecraft Java Edition
-main releases up to 1.21.
+main releases up to 26.4.
 
 
 ## Download
@@ -29,6 +29,8 @@ information on this issue.
 ## Build from source
 
 Build instructions can be found in the [buildguide](buildguide.md).
+
+To add support for a new Minecraft version, see [tools/mc-update](tools/mc-update/README.md).
 
 
 ## Basic feature overview

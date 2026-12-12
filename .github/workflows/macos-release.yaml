@@ -6,6 +6,8 @@ on:
       - 'trunk'
     tags:
       - 'v*'
+  pull_request:
+  workflow_dispatch:
 
 env:
   PROG:         cubiomes-viewer
@@ -25,14 +27,19 @@ jobs:
         uses: jurplel/install-qt-action@v4
         with:
           aqtversion:   '==3.1.*'
-          version:      '6.7.3'
+          # 6.7.3 does not compile with the Xcode 26 SDK of current macOS runners
+          version:      '6.8.*'
           archives:     'x86_64 qtbase qttools'
           cache:        true
 
       - name: Build
         working-directory: ${{env.SOURCE_DIR}}
         run:  |
-              qmake CONFIG+=release ${{env.SOURCE_DIR}}
+              # Qt's qyieldcpu.h calls the __yield builtin without <arm_acle.h>, which the
+              # Xcode 26 clang rejects; downgrade that back to a warning. The macOS 26 SDK
+              # also dropped the AGL framework, which Qt's mkspec still links.
+              qmake CONFIG+=release CONFIG+=sdk_no_version_check ${{env.SOURCE_DIR}} -after "QMAKE_CXXFLAGS+=-Wno-error=implicit-function-declaration"
+              sed -i '' -e 's/-framework AGL//g' Makefile
               CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" make
 
       - name: Deploy

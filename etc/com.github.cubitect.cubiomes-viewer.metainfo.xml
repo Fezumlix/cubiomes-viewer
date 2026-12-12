@@ -9,10 +9,24 @@
   <name>Cubiomes Viewer</name>
   <summary>Minecraft seed finder and map viewer</summary>
   <description>
-    <p>Cubiomes Viewer offers highly customizable seed-finding utilities and a map viewer for the biome and structure generation of Minecraft Java Edition for the main releases up to 1.21.</p>
+    <p>Cubiomes Viewer offers highly customizable seed-finding utilities and a map viewer for the biome and structure generation of Minecraft Java Edition for the main releases up to 26.4.</p>
   </description>
 
   <releases>
+    <release version="4.2.0" date="2026-12-10">
+      <description>
+        <p>Changes:</p>
+        <ul>
+          <li>Added versions 1.21.8 (1.21.5 - 1.21.8), 26.1.2 (1.21.9 - 26.1.2), 26.2, 26.3 and 26.4 (Deep Freeze)</li>
+          <li>Added the Sulfur Caves (26.2), Dappled Forest (26.3) and Ice Caves (26.4) biomes</li>
+          <li>Added Abandoned Camps (26.3)</li>
+          <li>Pale Garden expansion and Woodland Mansions in the Pale Garden (1.21.5)</li>
+          <li>Updated ruined portal variants for 26.3</li>
+          <li>Fixed strongholds being attracted to Cherry Groves before 1.21.9</li>
+          <li>Renamed 1.21 WD to 1.21.4</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.1.2" date="2024-11-10">
       <description>
         <p>Changes:</p>

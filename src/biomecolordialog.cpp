@@ -37,7 +37,7 @@ BiomeColorDialog::BiomeColorDialog(MainWindow *parent, QString initrc, int mc, i
     memset(buttons, 0, sizeof(buttons));
 
     unsigned char coldefault[256][3];
-    initBiomeColors(coldefault);
+    initViewerBiomeColors(coldefault);
 
     ui->gridLayout->setSpacing(2);
 
@@ -232,13 +232,13 @@ int BiomeColorDialog::loadColormap(QIODevice *iodevice, bool reset)
         {
             buf[siz] = 0;
             if (reset)
-                initBiomeColors(colors);
+                initViewerBiomeColors(colors);
             n = parseBiomeColors(colors, buf);
         }
     }
     else if (reset)
     {
-        initBiomeColors(colors);
+        initViewerBiomeColors(colors);
     }
 
     for (int i = 0; i < 256; i++)
@@ -452,7 +452,7 @@ void BiomeColorDialog::onColorHelp()
 
 void BiomeColorDialog::onAllToDefault()
 {
-    initBiomeColors(colors);
+    initViewerBiomeColors(colors);
     for (int i = 0; i < 256; i++)
     {
         if (buttons[i][0])
@@ -466,7 +466,7 @@ void BiomeColorDialog::onAllToDefault()
 
 void BiomeColorDialog::onAllToDimmed()
 {
-    initBiomeColors(colors);
+    initViewerBiomeColors(colors);
     for (int i = 0; i < 256; i++)
     {
         colors[i][0] /= DIM_DIVIDER;
