@@ -176,6 +176,7 @@ struct Config
     bool restoreSession;
     bool restoreWindow;
     bool checkForUpdates;
+    bool useGpu;
     int autosaveCycle;
     int uistyle;
     int maxMatching;

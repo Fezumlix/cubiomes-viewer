@@ -11,6 +11,9 @@
 #include <QApplication>
 #include <QDateTime>
 #include <QElapsedTimer>
+#include <QSettings>
+
+bool g_forceCpu = false;
 #include <QEventLoop>
 #include <QMutex>
 #include <QDirIterator>
@@ -293,6 +296,22 @@ bool SearchMaster::set(QWidget *widget, const Session& s)
     if (err.isEmpty())
     {
         err = env.init(s.wi.mc, s.wi.large, condtree);
+    }
+
+    // the GPU can pre-filter incremental searches over 64-bit seeds
+    gpu.reset();
+    gpuinfo.clear();
+    if (err.isEmpty())
+    {
+        QSettings settings(APP_STRING, APP_STRING);
+        if (g_forceCpu)
+            gpuinfo = "disabled by --cpu-only";
+        else if (!settings.value("config/useGpu", true).toBool())
+            gpuinfo = "disabled in the settings";
+        else if (s.sc.searchtype != SEARCH_INC || !s.slist.empty())
+            gpuinfo = "only used for incremental searches";
+        else
+            gpu = GpuBiomeFilter::create(s.wi.mc, s.wi.large, condtree, &gpuinfo);
     }
     if (!err.isEmpty())
     {
@@ -761,6 +780,8 @@ bool SearchMaster::getProgress(QString *status, uint64_t *prog, uint64_t *end, u
         .arg(getAbbrNum(*max), -8)
         .arg(itemsize, -3)
         .arg(eta);
+    if (gpu)
+        *status += "  [GPU]";
 
     return valid;
 }
@@ -785,13 +806,23 @@ bool SearchMaster::requestItem(SearchWorker *item)
         count = 0;
     }
 
+    // with the GPU pre-filter, incremental items are large blocks so that each
+    // GPU call has enough seeds to fill the device
+    int isize = itemsize;
+    if (gpu && searchtype == SEARCH_INC && slist.empty())
+    {
+        isize = 0x10000;
+        if (seed <= smax && smax - seed < (uint64_t) isize)
+            isize = (int)(smax - seed + 1); // do not run past the end seed
+    }
+
     item->prog      = prog;
     item->idx       = idx;
     item->sstart    = seed;
-    item->scnt      = itemsize;
+    item->scnt      = isize;
     item->seed      = seed;
 
-    prog += itemsize;
+    prog += isize;
 
     if (searchtype == SEARCH_LIST)
     {
@@ -834,8 +865,8 @@ bool SearchMaster::requestItem(SearchWorker *item)
         }
         else
         {
-            // seed += itemsize; with overflow detection
-            uint64_t s = seed + itemsize;
+            // seed += isize; with overflow detection
+            uint64_t s = seed + isize;
             if (s < seed)
                 isdone = true; // overflow
             seed = s;
@@ -1037,6 +1068,32 @@ void SearchWorker::run()
             else
             {   // seed++
                 seed = sstart;
+                if (master->gpu && scnt > 0)
+                {   // the GPU evaluates its condition for the whole item, then
+                    // only the seeds that pass it get the full test
+                    uint64_t n = scnt;
+                    if (sstart + (n - 1) < sstart) // stop at the end of the seed space
+                        n = ~sstart + 1;
+                    gpupass.resize(n);
+                    if (master->gpu->filter(sstart, (uint32_t) n, gpupass.data()))
+                    {
+                        for (uint64_t i = 0; i < n && !*env.stop; i++)
+                        {
+                            if (!gpupass[i])
+                                continue;
+                            seed = sstart + i;
+                            env.setSeed(seed);
+                            if (testTreeAt(origin, &env, PASS_FULL_64, nullptr) == COND_OK)
+                            {
+                                if (!*env.stop)
+                                    emit result(seed);
+                            }
+                        }
+                        seed = sstart + (n - 1);
+                        continue;
+                    }
+                    // on a GPU error, test this item on the CPU
+                }
                 for (int i = 0; i < scnt; i++)
                 {
                     env.setSeed(seed);

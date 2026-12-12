@@ -248,6 +248,16 @@
             </property>
            </widget>
           </item>
+          <item row="1" column="0">
+           <widget class="QCheckBox" name="checkGpu">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evaluate a top-level &quot;Biome samples&quot; condition on the GPU (OpenCL) in incremental searches for 26.3 and newer. The results are identical to the CPU search.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Use the GPU to accelerate biome sample searches</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>

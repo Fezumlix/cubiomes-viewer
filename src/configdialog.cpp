@@ -67,6 +67,7 @@ void ConfigDialog::initConfig(Config *config)
     ui->checkRestore->setChecked(config->restoreSession);
     ui->checkWindowPos->setChecked(config->restoreWindow);
     ui->checkUpdates->setChecked(config->checkForUpdates);
+    ui->checkGpu->setChecked(config->useGpu);
     ui->checkAutosave->setChecked(config->autosaveCycle != 0);
     if (config->autosaveCycle)
         ui->spinAutosave->setValue(config->autosaveCycle);
@@ -94,6 +95,7 @@ Config ConfigDialog::getConfig()
     conf.restoreSession = ui->checkRestore->isChecked();
     conf.restoreWindow = ui->checkWindowPos->isChecked();
     conf.checkForUpdates = ui->checkUpdates->isChecked();
+    conf.useGpu = ui->checkGpu->isChecked();
     conf.autosaveCycle = ui->checkAutosave->isChecked() ? ui->spinAutosave->value() : 0;
     conf.uistyle = ui->comboStyle->currentIndex();
     conf.maxMatching = ui->lineMatching->text().toInt();
