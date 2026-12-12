@@ -689,9 +689,22 @@ struct ConditionTree
     QString set(const std::vector<Condition>& cv, int mc);
 };
 
+/* Optional per-condition statistics, collected by testCondAt() while
+ * SearchThreadEnv::prof is set (used by the --profile mode).
+ */
+struct CondProfile
+{
+    uint64_t calls;     // number of evaluations
+    uint64_t passed;    // evaluations that did not fail
+    uint64_t ns;        // time spent in the condition itself (without sub-conditions)
+};
+
 struct SearchThreadEnv
 {
     ConditionTree condtree;
+
+    // indexed by [search pass][condition id]; null when not profiling
+    std::vector<CondProfile> *prof;
 
     Generator g;
     SurfaceNoise sn;
